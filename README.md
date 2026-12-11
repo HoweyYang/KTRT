@@ -4,7 +4,7 @@
 
 ## English
 
-**KTRT (KillTimeRecitationTool) is a free, open-source app for learning English vocabulary for exams.** HoweyYeung built it while preparing for the GRE. Pick a word list for your exam, study a set at a time, then quiz yourself and go back over the words you missed. You can bring your own vocabulary list for any English exam, including TOEFL, TOEIC, PTE Academic, the Duolingo English Test and China’s College English Test (CET-4 and CET-6).
+**KTRT (KillTimeRecitationTool) is a free, open-source app for learning English vocabulary for exams.** HoweyYeung built it while preparing for the GRE. The published wordbooks cover the GRE, IELTS and the English section of China’s National Entrance Examination for Postgraduates (Kaoyan). Pick a word list for your exam, study a set at a time, then quiz yourself and go back over the words you missed. You can bring your own vocabulary list for any English exam, including TOEFL, TOEIC, PTE Academic, the Duolingo English Test and China’s College English Test (CET-4 and CET-6).
 
 ### How to study
 
@@ -46,7 +46,7 @@ The launcher starts the FastAPI app on `127.0.0.1` and opens it in your browser.
 
 ## Français
 
-**KTRT (KillTimeRecitationTool) est une application libre pour apprendre le vocabulaire anglais en vue d’un examen.** HoweyYeung l’a créé en préparant le GRE. Choisissez une liste adaptée à votre épreuve, étudiez-la par séries, puis testez-vous et reprenez les mots que vous avez ratés. Vous pouvez importer votre propre liste pour tout examen d’anglais, par exemple le TOEFL, le TOEIC, le PTE Academic, le Duolingo English Test ou le College English Test chinois (CET-4 et CET-6).
+**KTRT (KillTimeRecitationTool) est une application libre pour apprendre le vocabulaire anglais en vue d’un examen.** HoweyYeung l’a créé en préparant le GRE. Les recueils publiés couvrent le GRE, l’IELTS et l’épreuve d’anglais du concours national chinois d’admission en master (Kaoyan). Choisissez une liste adaptée à votre épreuve, étudiez-la par séries, puis testez-vous et reprenez les mots que vous avez ratés. Vous pouvez importer votre propre liste pour tout examen d’anglais, par exemple le TOEFL, le TOEIC, le PTE Academic, le Duolingo English Test ou le College English Test chinois (CET-4 et CET-6).
 
 ### Comment réviser
 
@@ -88,7 +88,7 @@ Le lanceur démarre FastAPI sur `127.0.0.1` et ouvre l’application dans le nav
 
 ## 简体中文
 
-**溯源词斩（KTRT，KillTimeRecitationTool）是一款为考试背英语单词的开源应用。** HoweyYeung 在备考 GRE 时做了这个工具。选好词书后按组背，背完做四选一，再集中复习答错的词。托福、托业、PTE Academic、多邻国英语测试、大学英语四级和六级等考试，都可以导入自己的词表来背。
+**溯源词斩（KTRT，KillTimeRecitationTool）是一款为考试背英语单词的开源应用。** HoweyYeung 在备考 GRE 时做了这个工具。目前已发布 GRE、雅思和考研英语词书。选好词书后按组背，背完做四选一，再集中复习答错的词。托福、托业、PTE Academic、多邻国英语测试、大学英语四级和六级等考试，都可以导入自己的词表来背。
 
 ### 怎么学
 
