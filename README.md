@@ -4,7 +4,7 @@
 
 ## English
 
-**KTRT (KillTimeRecitationTool) is a free, open-source app for learning English vocabulary for exams.** HoweyYeung built it while preparing for the GRE. Pick a word list for your exam, study a set at a time, then quiz yourself and go back over the words you missed. You can use the GRE, IELTS or Kaoyan lists below, or import your own.
+**KTRT (KillTimeRecitationTool) is a free, open-source app for learning English vocabulary for exams.** HoweyYeung built it while preparing for the GRE. Pick a word list for your exam, study a set at a time, then quiz yourself and go back over the words you missed. You can bring your own vocabulary list for any English exam, including TOEFL, TOEIC, PTE Academic, the Duolingo English Test and China’s College English Test (CET-4 and CET-6).
 
 ### How to study
 
@@ -17,7 +17,7 @@
 ### Install and get started
 
 1. On Windows, open the [v2.4b installer page](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b) and run `KTRTSetup-lite-2.4b.exe`. Open KTRT from the Start menu or the desktop shortcut if you selected that option. KTRT opens in your usual browser. The app interface is primarily in Simplified Chinese.
-2. Choose a list: [GRE](wordbooks/GRE_Wordbook.xlsx), [IELTS](wordbooks/IELTS_Wordbook.xlsx), [Kaoyan](wordbooks/KAOYAN_Wordbook.xlsx) or [phrasal verbs](wordbooks/Phrasal_Verbs_Wordbook.xlsx). In **导入 · Import**, use the built-in download options or import an Excel, CSV or plain-text file. The Windows installer includes the offline dictionary. Download the study lists separately.
+2. Start with a wordbook HoweyYeung has published: [GRE](wordbooks/GRE_Wordbook.xlsx), [IELTS](wordbooks/IELTS_Wordbook.xlsx), [English for China’s National Entrance Examination for Postgraduates (Kaoyan)](wordbooks/KAOYAN_Wordbook.xlsx) or [phrasal verbs](wordbooks/Phrasal_Verbs_Wordbook.xlsx). The Windows installer includes the offline dictionary. Download the study lists separately. To make your own wordbook, collect words from your study materials, use the [author’s wordbook guide](docs/Excel生成教程.md) to turn them into a spreadsheet, then add it in **导入 · Import**. You can also import an existing Excel, CSV or plain-text list. Build up a vocabulary trainer around what you need to learn.
 3. Go to **学词 · Learn**, select your book and a list, then use **杀词 · Challenge** to test what you remember. Add your own API key in **设置 · Settings** if you want AI examples or Storm cards.
 
 ### Study offline and back up your work
@@ -46,7 +46,7 @@ The launcher starts the FastAPI app on `127.0.0.1` and opens it in your browser.
 
 ## Français
 
-**KTRT (KillTimeRecitationTool) est une application libre pour apprendre le vocabulaire anglais en vue d’un examen.** HoweyYeung l’a créé en préparant le GRE. Choisissez une liste adaptée à votre épreuve, étudiez-la par séries, puis testez-vous et reprenez les mots que vous avez ratés. Vous pouvez utiliser les listes du GRE, de l’IELTS ou du Kaoyan, ou importer les vôtres.
+**KTRT (KillTimeRecitationTool) est une application libre pour apprendre le vocabulaire anglais en vue d’un examen.** HoweyYeung l’a créé en préparant le GRE. Choisissez une liste adaptée à votre épreuve, étudiez-la par séries, puis testez-vous et reprenez les mots que vous avez ratés. Vous pouvez importer votre propre liste pour tout examen d’anglais, par exemple le TOEFL, le TOEIC, le PTE Academic, le Duolingo English Test ou le College English Test chinois (CET-4 et CET-6).
 
 ### Comment réviser
 
@@ -59,7 +59,7 @@ The launcher starts the FastAPI app on `127.0.0.1` and opens it in your browser.
 ### Installer et commencer
 
 1. Sous Windows, ouvrez la [page de téléchargement de la v2.4b](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b) et lancez `KTRTSetup-lite-2.4b.exe`. Ouvrez KTRT depuis le menu Démarrer ou le raccourci du bureau si vous avez choisi cette option. L’application s’ouvre dans votre navigateur habituel. Son interface est principalement en chinois simplifié.
-2. Choisissez une liste : [GRE](wordbooks/GRE_Wordbook.xlsx), [IELTS](wordbooks/IELTS_Wordbook.xlsx), [Kaoyan](wordbooks/KAOYAN_Wordbook.xlsx) ou [verbes à particule](wordbooks/Phrasal_Verbs_Wordbook.xlsx). Dans **导入 · Import**, téléchargez une liste depuis l’application ou importez un fichier Excel, CSV ou texte. Le dictionnaire hors ligne est inclus dans l’installateur Windows. Les listes de vocabulaire se téléchargent séparément.
+2. Commencez avec un recueil publié par HoweyYeung : [GRE](wordbooks/GRE_Wordbook.xlsx), [IELTS](wordbooks/IELTS_Wordbook.xlsx), [anglais du concours national chinois d’admission en master (Kaoyan)](wordbooks/KAOYAN_Wordbook.xlsx) ou [verbes à particule](wordbooks/Phrasal_Verbs_Wordbook.xlsx). L’installateur Windows inclut le dictionnaire hors ligne. Les recueils se téléchargent séparément. Pour créer le vôtre, relevez les mots dans vos supports de révision, mettez-les dans un tableur à l’aide du [guide de l’auteur](docs/Excel生成教程.md) et ajoutez le fichier dans **导入 · Import**. Vous pouvez aussi importer une liste existante au format Excel, CSV ou texte. Vous pouvez ainsi adapter KTRT à votre façon de réviser.
 3. Dans **学词 · Learn**, choisissez un recueil et une série, puis testez votre mémoire dans **杀词 · Challenge**. Ajoutez votre clé API dans **设置 · Settings** si vous souhaitez générer des exemples ou des fiches Storm.
 
 ### Réviser hors ligne et sauvegarder ses données
@@ -88,7 +88,7 @@ Le lanceur démarre FastAPI sur `127.0.0.1` et ouvre l’application dans le nav
 
 ## 简体中文
 
-**溯源词斩（KTRT，KillTimeRecitationTool）是一款为考试背英语单词的开源应用。** HoweyYeung 在备考 GRE 时做了这个工具。选好词书后按组背，背完做四选一，再集中复习答错的词。可以用 GRE、雅思、考研词书，也可以导入自己正在用的词表。
+**溯源词斩（KTRT，KillTimeRecitationTool）是一款为考试背英语单词的开源应用。** HoweyYeung 在备考 GRE 时做了这个工具。选好词书后按组背，背完做四选一，再集中复习答错的词。托福、托业、PTE Academic、多邻国英语测试、大学英语四级和六级等考试，都可以导入自己的词表来背。
 
 ### 怎么学
 
@@ -101,7 +101,7 @@ Le lanceur démarre FastAPI sur `127.0.0.1` et ouvre l’application dans le nav
 ### 安装与上手
 
 1. 在 Windows 上打开 [v2.4b 下载页](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b)，运行 `KTRTSetup-lite-2.4b.exe`。装好后从开始菜单打开 KTRT，也可以用安装时勾选创建的桌面快捷方式。程序会打开系统默认浏览器，界面以简体中文为主。
-2. 选一本词书：[GRE](wordbooks/GRE_Wordbook.xlsx)、[雅思](wordbooks/IELTS_Wordbook.xlsx)、[考研](wordbooks/KAOYAN_Wordbook.xlsx)或[动词短语](wordbooks/Phrasal_Verbs_Wordbook.xlsx)。在「导入」页可直接下载词书，也可导入自己的 Excel、CSV 或纯文本。Windows 安装包内置离线词典，备考词书单独下载。
+2. 作者目前提供了 [GRE](wordbooks/GRE_Wordbook.xlsx)、[雅思](wordbooks/IELTS_Wordbook.xlsx)、[考研英语](wordbooks/KAOYAN_Wordbook.xlsx)和[动词短语](wordbooks/Phrasal_Verbs_Wordbook.xlsx)词书。Windows 安装包内置离线词典，备考词书单独下载。想做自己的词书，可以从手头的教材、讲义或词表中提取单词，按[作者的整理方法](docs/Excel生成教程.md)做成表格，再到「导入」页添加。手边已有 Excel、CSV 或纯文本词表，也可以直接导入。用自己的资料，把 KTRT 变成适合自己备考的学词工具。
 3. 在「学词」选词书和分组，背完到「杀词」测一轮。需要AI造句或风暴词卡时，到「设置」填写自己的 API Key。
 
 ### 离线使用、备份与更新
