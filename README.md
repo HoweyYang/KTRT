@@ -1,179 +1,129 @@
 # 溯源词斩 KTRT
 
-[English](#english) · [Français](#français) · [简体中文](#简体中文) · [Windows v2.4b](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b)
+[English](#english) · [Français](#français) · [简体中文](#简体中文)
 
 ## English
 
-KTRT (KillTimeRecitationTool) is an open-source, local-first app for studying English vocabulary. It grew out of HoweyYeung’s own GRE preparation. Import your own vocabulary lists, see how each word is used, and spend more time on the words you get wrong.
+**KTRT (KillTimeRecitationTool) is a free, open-source app for learning English vocabulary for exams.** HoweyYeung built it while preparing for the GRE. Pick a word list for your exam, study a set at a time, then quiz yourself and go back over the words you missed. You can use the GRE, IELTS or Kaoyan lists below, or import your own.
 
-- **Study one word at a time.** See pronunciation, meanings, collocations, phrases, synonyms, antonyms, and related words together. Look up words in the built-in offline dictionary and keep a Markdown note for each word.
-- **Build your own study lists.** Import Excel, CSV, or plain text. Filter a wordbook by part of speech to make a new list that links back to the original entries.
-- **Put words into practice.** Generate example sentences with an AI provider you configure, or take four-choice quizzes and review your mistakes. Quiz questions and scores are handled on your computer.
-- **New in v2.4b.** Storm cards now include common derivatives and unpack the main word in an expression. For example, *have a blast* leads to the meanings and word family of *blast*. The Storm Excel export now has a column for that word and its meanings.
+### How to study
 
-The interface is primarily in Simplified Chinese. Study progress and notes are stored locally. AI generation and online pronunciation use external services. [Windows installer and release notes](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b) · [Downloadable wordbooks](wordbooks/)
+- **Learn.** Pick a list and study one word at a time. Each card brings together pronunciation, meanings and usage, including collocations, synonyms and related words. Listen to the word, look it up, flag it for review, save it to favourites or add a note. Mark it as learned to move on and update your progress. If you set up AI, you can also generate example sentences with Chinese translations.
+- **Challenge.** Match each word to one of four meanings. Questions come from words you have yet to mark as learned. Review wrong answers together across several sets. Once you get a word right in review, you can remove it from the mistakes list.
+- **Mask.** Make a list of just the words you want to practise, such as verbs or nouns. Each entry still links to its place in the original book.
+- **Storm.** Use AI to explore a tricky word or phrase. In v2.4b, a Storm card for *have a blast* shows the meanings and word family of *blast*. The main word also appears in the Excel export.
+- **Manage.** Search and filter your study records. Export saved or unfamiliar words to Excel and notes to Markdown.
+
+### Install and get started
+
+1. On Windows, open the [v2.4b installer page](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b) and run `KTRTSetup-lite-2.4b.exe`. Open KTRT from the Start menu or the desktop shortcut if you selected that option. KTRT opens in your usual browser. The app interface is primarily in Simplified Chinese.
+2. Choose a list: [GRE](wordbooks/GRE_Wordbook.xlsx), [IELTS](wordbooks/IELTS_Wordbook.xlsx), [Kaoyan](wordbooks/KAOYAN_Wordbook.xlsx) or [phrasal verbs](wordbooks/Phrasal_Verbs_Wordbook.xlsx). In **导入 · Import**, use the built-in download options or import an Excel, CSV or plain-text file. The Windows installer includes the offline dictionary. Download the study lists separately.
+3. Go to **学词 · Learn**, select your book and a list, then use **杀词 · Challenge** to test what you remember. Add your own API key in **设置 · Settings** if you want AI examples or Storm cards.
+
+### Study offline and back up your work
+
+Learning, quizzes, notes and exports work offline. The Windows build also includes offline dictionary lookup. AI sends the word, phrase or prompt to the provider you select. Online speech, translation, downloads and update checks use the internet.
+
+Your study data is saved in `%APPDATA%\KTRT` with the Windows installer, or in the checkout’s `data/` folder when running from source. To back up or move your study records, close KTRT and copy that folder. Use **更新 · Update** to check for Windows app updates. For a source checkout, update it through Git.
+
+### Run from source
+
+Clone this repository and open its root folder. Create a virtual environment with Python 3.10 or newer, then install the dependencies and launch KTRT.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe launcher.py
+```
+
+For macOS, the source commands are `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt` and `.venv/bin/python launcher.py`. The v2.4b release includes a Windows installer. For offline lookup from source, place the [ECDICT](https://github.com/skywind3000/ECDICT) CSV at `data/ecdict.csv` before launching.
+
+The launcher starts the FastAPI app on `127.0.0.1` and opens it in your browser. It tries port `8000` first and uses another port if it is busy. The backend lives in `backend/`, the browser interface in `frontend/static/` and the local database uses SQLite.
+
+### Versions and licence
+
+[v2.4b release notes](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b) · [Earlier releases](https://github.com/HoweyYang/KTRT/releases) · [Hugging Face mirror and development history](https://huggingface.co/spaces/Howey/KTRT) · [MIT licence](LICENSE)
 
 ## Français
 
-KTRT (KillTimeRecitationTool) est une application libre qui s’exécute en local pour apprendre le vocabulaire anglais. HoweyYeung l’a créée en préparant le GRE. Vous pouvez importer vos propres listes, découvrir les usages de chaque mot et revoir en priorité ceux qui vous posent problème.
+**KTRT (KillTimeRecitationTool) est une application libre pour apprendre le vocabulaire anglais en vue d’un examen.** HoweyYeung l’a créé en préparant le GRE. Choisissez une liste adaptée à votre épreuve, étudiez-la par séries, puis testez-vous et reprenez les mots que vous avez ratés. Vous pouvez utiliser les listes du GRE, de l’IELTS ou du Kaoyan, ou importer les vôtres.
 
-- **Étudiez un mot à la fois.** Chaque fiche rassemble la prononciation, les sens, les collocations, les expressions, les synonymes, les antonymes et les mots apparentés. Un dictionnaire intégré est accessible hors ligne et chaque mot peut avoir sa propre note en Markdown.
-- **Composez vos listes de révision.** Importez des fichiers Excel, CSV ou texte. Filtrez une liste par catégorie grammaticale pour en créer une nouvelle qui renvoie aux entrées d’origine.
-- **Entraînez-vous en contexte.** Générez des phrases d’exemple avec le service d’IA de votre choix, ou répondez à des questions à quatre choix et révisez vos erreurs. Les questions sont générées et les scores calculés sur votre ordinateur.
-- **Nouveauté de la v2.4b.** Les fiches Storm présentent les dérivés courants et détaillent le mot principal d’une expression. Par exemple, *have a blast* renvoie aux sens et à la famille de *blast*. Une colonne de l’export Excel de Storm indique désormais ce mot et ses sens.
+### Comment réviser
 
-L’interface est principalement en chinois simplifié. La progression et les notes sont enregistrées en local. La génération par IA et la synthèse vocale en ligne font appel à des services externes. [Installateur Windows et notes de version](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b) · [Listes de vocabulaire à télécharger](wordbooks/)
+- **Apprendre (Learn).** Étudiez un mot à la fois. Chaque fiche réunit la prononciation, les sens et les usages, avec les associations de mots, les synonymes et les mots de la même famille. Écoutez le mot, consultez le dictionnaire, marquez le mot à revoir, ajoutez-le aux favoris ou prenez une note. Marquez-le comme appris pour passer au suivant et mettre à jour votre progression. Si vous configurez l’IA, elle peut aussi vous proposer des phrases d’exemple traduites en chinois.
+- **S’entraîner (Challenge).** Retrouvez le bon sens parmi quatre réponses. Le quiz porte sur les mots que vous n’avez pas encore marqués comme appris. Révisez vos erreurs en regroupant plusieurs séries. Si vous trouvez la bonne réponse en révision, vous pouvez retirer le mot de la liste d’erreurs.
+- **Filtrer (Mask).** Créez une liste ciblée, par exemple pour travailler les verbes ou les noms. Chaque mot renvoie à sa place dans la liste d’origine.
+- **Approfondir (Storm).** Utilisez l’IA pour explorer un mot ou une expression difficile. Dans la version v2.4b, la fiche de *have a blast* présente les sens de *blast* et les mots de sa famille. Le mot principal figure aussi dans l’export Excel.
+- **Gérer (Manage).** Recherchez et filtrez vos fiches. Exportez les favoris ou les mots à revoir vers Excel et les notes en Markdown.
+
+### Installer et commencer
+
+1. Sous Windows, ouvrez la [page de téléchargement de la v2.4b](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b) et lancez `KTRTSetup-lite-2.4b.exe`. Ouvrez KTRT depuis le menu Démarrer ou le raccourci du bureau si vous avez choisi cette option. L’application s’ouvre dans votre navigateur habituel. Son interface est principalement en chinois simplifié.
+2. Choisissez une liste : [GRE](wordbooks/GRE_Wordbook.xlsx), [IELTS](wordbooks/IELTS_Wordbook.xlsx), [Kaoyan](wordbooks/KAOYAN_Wordbook.xlsx) ou [verbes à particule](wordbooks/Phrasal_Verbs_Wordbook.xlsx). Dans **导入 · Import**, téléchargez une liste depuis l’application ou importez un fichier Excel, CSV ou texte. Le dictionnaire hors ligne est inclus dans l’installateur Windows. Les listes de vocabulaire se téléchargent séparément.
+3. Dans **学词 · Learn**, choisissez un recueil et une série, puis testez votre mémoire dans **杀词 · Challenge**. Ajoutez votre clé API dans **设置 · Settings** si vous souhaitez générer des exemples ou des fiches Storm.
+
+### Réviser hors ligne et sauvegarder ses données
+
+Les fiches, les quiz, les notes et les exports fonctionnent hors ligne. La version Windows comprend aussi un dictionnaire hors ligne. L’IA transmet le mot, l’expression ou votre consigne au service que vous avez choisi. La synthèse vocale en ligne, la traduction, les téléchargements et la recherche de mises à jour utilisent Internet.
+
+Vos données se trouvent dans `%APPDATA%\KTRT` avec l’installateur Windows, ou dans le dossier `data/` du projet avec le code source. Pour les sauvegarder ou les transférer, fermez KTRT puis copiez ce dossier. Sous Windows, recherchez les nouvelles versions dans **更新 · Update**. Si vous utilisez le code source, mettez-le à jour avec Git.
+
+### Lancer depuis le code source
+
+Clonez ce dépôt et ouvrez le dossier du projet. Créez un environnement virtuel avec Python 3.10 ou une version ultérieure, installez les dépendances, puis lancez KTRT.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe launcher.py
+```
+
+Sous macOS, utilisez `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt` et `.venv/bin/python launcher.py`. L’installateur de la v2.4b est destiné à Windows. Pour utiliser le dictionnaire hors ligne depuis le code source, placez le CSV d’[ECDICT](https://github.com/skywind3000/ECDICT) dans `data/ecdict.csv` avant le lancement.
+
+Le lanceur démarre FastAPI sur `127.0.0.1` et ouvre l’application dans le navigateur. Il essaie d’abord le port `8000` et en choisit un autre si celui-ci est occupé. Le serveur se trouve dans `backend/`, l’interface dans `frontend/static/` et les données locales sont stockées dans SQLite.
+
+### Versions et licence
+
+[Notes de la v2.4b](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b) · [Versions précédentes](https://github.com/HoweyYang/KTRT/releases) · [Miroir Hugging Face et historique du projet](https://huggingface.co/spaces/Howey/KTRT) · [Licence MIT](LICENSE)
 
 ## 简体中文
 
-溯源词斩（KTRT，KillTimeRecitationTool）是一款本地优先的开源英语词汇学习工具，源于 HoweyYeung 自己备考 GRE 的经历。你可以导入想背的词书，顺着用法学透一个词，再把复习时间留给真正容易错的词。
+**溯源词斩（KTRT，KillTimeRecitationTool）是一款为考试背英语单词的开源应用。** HoweyYeung 在备考 GRE 时做了这个工具。选好词书后按组背，背完做四选一，再集中复习答错的词。可以用 GRE、雅思、考研词书，也可以导入自己正在用的词表。
 
-- **一页一词。** 音标、释义、搭配、短语、同反义词和同根词集中展示。内置词典支持离线查词，每个词都能单独记 Markdown 笔记。
-- **按自己的需要组词书。** 支持导入 Excel、CSV 和纯文本。用「词性蒙版」按词性生成定向词书，还能跳回原词书的位置。
-- **造句、闯关、回看错题。** 可配置 AI 服务生成例句，也可以用「杀词」做四选一练习。题目和分数在本机处理，答错的词会进入错题本。
-- **v2.4b 更新。**「风暴词卡」补齐常见同根词和派生词，并展开短语中核心词的释义。例如，*have a blast* 会带出 *blast* 的义项和词族。风暴 Excel 导出新增「核心词」列。
+### 怎么学
 
-学习进度和笔记保存在本机。AI 生成和在线朗读会调用外部服务。[Windows 安装包与发布说明](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b) · [词书下载](wordbooks/)
+- **学词。** 按组逐个背单词，一张卡里看发音、释义、搭配、短语、同反义词和同根词。可以听发音、查词、标记「不熟悉」、收藏或记笔记。点「背」会更新进度并跳到下一个词。配置AI后，还能生成带中文翻译的例句。
+- **杀词。** 看单词，从四个选项里选释义。从还没标为「已背」的词里出题。答错自动进错题本，可以把几组错词合在一起练，复习答对后可选择移出错题本。
+- **蒙版。** 想专练动词、名词或其他词性，就用蒙版从原书筛出一份新词书。每个词都可以跳回原书的位置。
+- **风暴。** 遇到难词或不熟悉的短语，可以用AI展开来看。比如v2.4b会在 *have a blast* 的词卡里列出 *blast* 的义项和词族，导出的Excel里也会写明核心词。
+- **管理。** 搜索和筛选学习记录，把不熟悉或收藏的词导出为 Excel，把笔记导出为 Markdown。
 
-## 功能一览
+### 安装与上手
 
-- **一页一词**：单词加粗置顶，音标、词性释义、搭配、短语、同义词、反义词、同根词一屏摊开，每个字段都能单独点 🔊 朗读。
-- **进度与标记**：每个 List 一条进度条；不熟悉 / 收藏 / 已背 三个标记随便点；管理页按 书 → List 分组，支持搜索、按状态筛选、删除记录、清空单个 List 进度。
-- **AI 自定义造句**：用当前单词生成带中文翻译的例句，并高亮目标词。每词最多存 3 句，超了自动删最旧的；管理页能看到每个词的造句并单独删除。
-- **离线词典**：单词卡下方一键查 ECDICT，释义、词形变化都有。
-- **自定义查词典**：输入任意单词，离线词典速查；在已导入词书里的词可直接收藏；不在任何词书里的词，用 AI 按标准范式生成后加入「自定义单词收藏册」，和其他词书一样能背、能导出。
-- **单词笔记本**：每个词都能记 Markdown 笔记（`#`/`##` 标题、加粗、高亮），代码/展示双视图，显式保存；管理页可筛选、清空、导出笔记。
-- **杀词闯关**：以 List 为单元的四选一匹配词性释义，每局乱序；答错自动标「不熟悉」并进错题本；错题闯关可多选 List 合并复习，答对可选移出错题本；记录每个 List 的历史最高分。
-- **多格式导入**：Excel（【】扩展格式）、CSV、纯文本都能导；可以指定书名和语言，法语书导入后自动用法语语音朗读。导入页能直接删除整本词书。
-- **导出词汇**：管理页按「不熟悉 / 收藏 / 一并」导出成 Excel，每行就是该词在词库里的完整一行，还能再导回来。
-- **主题**：简约、纸质、科幻三种风格，各有三套配色。
-- **一键更新**：侧栏「更新」页，「检查更新」→「立即更新」。补丁热更新不用重启；新版本自动下载安装包、静默安装并重开程序，学习数据不受影响。启动时可自动检查并弹窗提醒；源码版只给 Release 链接，自己 `git pull`。
+1. 在 Windows 上打开 [v2.4b 下载页](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b)，运行 `KTRTSetup-lite-2.4b.exe`。装好后从开始菜单打开 KTRT，也可以用安装时勾选创建的桌面快捷方式。程序会打开系统默认浏览器，界面以简体中文为主。
+2. 选一本词书：[GRE](wordbooks/GRE_Wordbook.xlsx)、[雅思](wordbooks/IELTS_Wordbook.xlsx)、[考研](wordbooks/KAOYAN_Wordbook.xlsx)或[动词短语](wordbooks/Phrasal_Verbs_Wordbook.xlsx)。在「导入」页可直接下载词书，也可导入自己的 Excel、CSV 或纯文本。Windows 安装包内置离线词典，备考词书单独下载。
+3. 在「学词」选词书和分组，背完到「杀词」测一轮。需要AI造句或风暴词卡时，到「设置」填写自己的 API Key。
 
-## 为什么这么轻
+### 离线使用、备份与更新
 
-这个程序不是 Electron。
+背词、闯关、笔记和导出都可以离线用，Windows 安装版还支持离线查词。启用AI时，相关词语或提示会交给你选择的服务商。在线朗读、机翻、资源下载和更新检查需要联网。
 
-Electron 会把整个 Chromium 浏览器内核打包进安装包，光内核就一两百 MB，装完内存也吃得多。KTRT 反着来：双击启动后，后台拉起一个只监听本机回环地址 `127.0.0.1` 的 Python 服务（默认尝试端口 8000，占用时会另选端口），然后打开你电脑上已经装好的浏览器去访问它。浏览器是借的，不是带的。
+学习数据保存在本机。安装版的数据目录是 `%APPDATA%\KTRT`，源码版默认在项目的 `data/` 下。备份或换电脑时，先退出 KTRT，再复制整个数据目录。安装版可在「更新」页检查新版，源码版通过 Git 更新。
 
-所以安装包小、启动快、内存占用低。词库、离线词典、进度、收藏全在本地 SQLite 和 Excel 里，断网也能背词、查词、导出。这个设计牺牲不了多少体验，换来的是「装了就像没装」。
+### 源码运行
 
-## 数据与安全
+克隆本仓库并进入项目目录。用 Python 3.10 或更新版本创建虚拟环境、安装依赖并启动。
 
-- **全本地**：进度、收藏、造句、笔记只存在你电脑上（安装版在 %APPDATA%\KTRT），不注册、不登录、不上传。
-- **越用越聪明**：杀词答错的词自动进错题本并标「不熟悉」，错题闯关按 List 集中复习，你的学习数据反过来优化复习路径。
-- **更新不碰数据**：更新只替换程序文件，词库和记录在独立目录，升级/重装不丢任何东西；升级前把数据目录复制一份更稳。
-
-## 本地部署
-
-- **一键安装**：从 [GitHub Releases](https://github.com/HoweyYang/KTRT/releases) 下载安装包，双击安装，桌面快捷方式自动建好。
-- **数据在哪**：源码版在 `C:\KTRT\data`，安装版在 `%APPDATA%\KTRT`。词库、进度、收藏、造句、设置全在这个目录里。
-- **备份和搬家**：把整个数据目录复制走就行。换电脑 = 装好程序 + 把目录拷回去。
-- **127.0.0.1 是什么**：本机回环地址，只有你自己的电脑能访问。程序不开外网端口，别人连不进来。
-
-## 私密性
-
-- 学习记录不出这台电脑。
-- API Key 自己填，存在本地数据库，想换厂商随时换（DeepSeek、豆包、GPT、Gemini、Claude、千问、Grok 都支持）。
-- AI 造句会把相关单词和提示词交给你配置的 AI 服务，edge-tts 会把朗读文本交给微软语音服务。在线查词、机翻、资源下载和更新检查也需要联网。
-- 把网线拔了，背词、查词、进度、导出照常能用。
-
-## 快速开始
-
-**方式一：一键安装（推荐，无需 Python）**
-
-从 [GitHub Releases](https://github.com/HoweyYang/KTRT/releases) 下载安装包，双击安装即可：
-
-- `KTRTSetup-lite-2.4b.exe`：纯净版安装包，不含任何词库；词库在程序内「导入 → 词书资源」一键下载，或从仓库 `wordbooks/` 目录下载后到「导入」页导入。
-
-安装后自动创建桌面快捷方式，启动即自动打开使用页面。
-
-> **词库独立下载**：仓库 `wordbooks/` 目录提供 `GRE_Wordbook.xlsx`（GRE必背，6519 词）、`IELTS_Wordbook.xlsx`（雅思词汇真经，3608 词）、`KAOYAN_Wordbook.xlsx`（考研英语词汇词根+联想记忆法，5905 词）与 `Phrasal_Verbs_Wordbook.xlsx`（动词短语库，2217 条，**按首字母分 List**：A=List 1 … Z=List 26），
-> 想背哪本下载哪本，到「导入」页手动导入即可（具体步骤见 [docs/使用教程.md](docs/使用教程.md)）。
-
-**方式二：源码运行（开发）**
-
-环境：Python 3.10+
-
-```bash
-# Windows：日常使用双击 KTRT.vbs（无终端）；调试用 KTRT.bat（控制台）
-# 首次运行会自动建虚拟环境并安装依赖
-# 或手动：
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-python launcher.py
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe launcher.py
 ```
 
-启动后会自动打开浏览器，地址以启动器实际选用的本机端口为准。
+macOS 源码命令为 `python3 -m venv .venv`、`.venv/bin/python -m pip install -r requirements.txt`、`.venv/bin/python launcher.py`。v2.4b 的安装包适用于 Windows。源码版需要离线查词时，在启动前把 [ECDICT](https://github.com/skywind3000/ECDICT) 的 CSV 放到 `data/ecdict.csv`。
 
-**方式三：Mac（源码运行）**
+启动器会在本机地址 `127.0.0.1` 启动 FastAPI，再打开浏览器。默认尝试 `8000` 端口，占用时会另选端口。后端在 `backend/`，浏览器界面在 `frontend/static/`，本地数据使用 SQLite 存储。
 
-目前还没有 Mac 安装包，但核心是跨平台的，Mac 上可以源码直接跑：
+### 版本与许可
 
-```bash
-# 需要 Python 3.10+
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-python launcher.py
-```
-
-启动后会自动打开浏览器，地址以启动器实际选用的本机端口为准。Windows 专属的 VBS 与桌面快捷方式在 Mac 上不适用，直接用上面的命令即可；正式的 Mac 安装包（.app）后续会通过 GitHub Actions 云端打包发布。
-
-> **API Key**：本项目不内置、不提交任何 API Key。首次使用请在「设置」页填写你自己的 Key，并可自由切换厂商/模型。
-
-## 项目结构
-
-```
-KTRT.vbs            无终端启动（源码模式，日常用）
-KTRT.bat            一键启动（控制台调试版）
-splash.py           启动预备弹窗（进度条）
-launcher.py         启动器（准备词库→启动服务→打开浏览器）
-backend/            FastAPI 后端（数据库/导入/AI/朗读/更新检查）
-frontend/static/    前端页面（原生 HTML/CSS/JS）
-data/               本地数据（不入库，见 data/README.md）
-docs/               设计文档、路线图、教程
-```
-
-## 词库导入
-
-把任意单词书整理成标准 Excel 后即可导入。列格式、AI 提取提示词见 [docs/Excel生成教程.md](docs/Excel生成教程.md)，程序操作见 [docs/使用教程.md](docs/使用教程.md)。
-
-## 后续开发规划
-
-详见 [docs/TO_BE_CONTINUED.md](docs/TO_BE_CONTINUED.md)。
-
-## 版本记录
-
-<details>
-<summary>展开历版更新</summary>
-
-> **v2.0a 是首个正式版**（1.0 – 1.6b 为开源内测版本；软著登记版本 V1.0 与 GitHub 版本链并行）。
-
-> **v2.4b 更新（风暴词卡）**：生成风暴卡时强制补全**同根/派生词**（popular → popularity / popularize / popularization / popularly / population），模型漏给时自动补问一次；**短语 / 习语会回归核心实词**（have a blast → 核心词 blast），卡里直接展开核心词自己的义项，并列出它的派生词。风暴 Excel 导出新增「核心词」列。
-
-> **v2.4 更新**：**杀词系统逻辑优化**——题目与选项改为**本地后端生成**（`127.0.0.1`，全程不出本机），开局响应不再包含正确答案；单题提交走本地后端判分（幂等，重复点击/刷新不重复计分），结算分数完全由本地后端统计；干扰项按「同 List 同词性 → 同书同词性 → 同书」分层抽取，归一化去重，并过滤近义（中文重合 ≥60%）、正确答案包含干扰项（pebble/marble 那种泄漏）、空值与超长释义，记住最近 3 局组合避免高度重复；新增两个**可选**开关（默认关）：**答错本局重排**、**连续答对降权**；三个开关统一为 6 字标签（答题展开词卡 / 答错本局重排 / 连续答对降权）。
-
-> **v2.3 更新**：**蒙版待确认清单从"能看"变成"能改"**——每条词条都能就地编辑（单词 / 音标 / 释义 / 搭配 / 短语 / 同义词 / 反义词 / 同根词），保存即同步本地库与词书 Excel（改前自动备份 `.bak`）；清单会自己认出三种毛病：**单词被截断**（delt→delta、pand→panda）、**释义串到了隔壁那一行**（brow 挂着 brown 的"褐色的"）、**词书里标的词性和实际不一样**（书里把 allusion 标成 adj.，其实是名词），每种都带一键修好；觉得没问题的词可以点「这条没问题」，不再提示。**杀词**加朗读键和键盘操作（↑↓ 选、空格 / Enter 确认、1~4 直接作答），状态图标与学词卡同款；**侧栏**改成核心四件（学词 / 杀词 / 蒙版 / 风暴）+「通用」折叠组；学词页**造句收藏**改版（标题 / 输入 / 句子三行，每句可朗读）；修好 edge-tts 因微软换端点导致的 403（在线朗读恢复）；形态标签语义修正（abatement 不再被标成"复数"）。
-
-> **v2.2 更新**：**词性判定重做**——五级判定链（书里标记 → ECDICT → WordNet+Moby 增强包 → 关键词/闭集表 → 待确认），动词细分到及物/不及物/兼类/系动词/情态/使役，名词细分到专有/可数/不可数；词卡只显示最底层词性并新增**英文原文释义**；新增**导入体检 / 待确认清单 / 词条体检**（能揪出扫描错行的假词条）；**离线词典 ECDICT 与词性增强包改为真正内置**；界面全面改版（图标化、蒙版独立成页、科幻三色各自字体）。顺带修好雅思词书 23 条扫描假词、GRE 红宝书 7 组重复词。
-
-> **v2.1b 更新**：修好雅思词书在「词性蒙版」里的词性统计——雅思的词性释义是纯中文（"岩浆"），本身没标词性，于是 3608 词里有 3108 个掉进「其他」；现在释义没标词性的词会去内置离线词典借 n. / a. / vt. 标记，雅思只剩 87 个（基本都是专有名词、词组、拼写变体）。GRE必背 / 考研本来就标好了，数字不变。
-
-> **v2.1 更新**：新增**词性蒙版**——侧栏入口，和学词 / 杀词 / 风暴词卡平级；选一本词书、勾选词性，一键生成定向词书：按字母重新排列、按首字母分 List，每个词的卡片上标注原书位置并可一键跳回，生成后学词 / 杀词 / 进度 / 错题 / 笔记 / 导出全部照常可用。同时修掉科幻三色选中态看不清的问题、矩阵主题换激光绿、酸黄高亮改黄蓝渐变，并在「词书资源」新增《动词短语库》（2217 条）。
-
-> **v2.0d 更新**：三套纸质主题重做——宣纸·朱砂 / 绢本·赭石 / 墨玉·泥金，配上书框版式、双线标题、楷体与思源宋体，和"简约"彻底拉开；修掉九种配色下高亮文字看不清的问题（科幻三色改为实心霓虹底 + 近黑字）；启动弹窗改版（放大到 720×500、全称镶金、手写花体签名带流光、跑动小人带残影）；程序图标改成 Windows 风格的圆角方形；设置页给 API Key 加了填写指引，更新页改成"结论先行、细节折叠"，更新检查提速一倍，离线时在线功能会明确提示。
-
-> **v2.0c 更新**：修一批实打实的问题——重复导入同名词书不再清空学习记录（原先会把已背/收藏/造句/错题/笔记一并删掉）、热补丁改成原子换入（校验失败不再留下半成品页面）、补丁应用后不再反复提示、端口被别的程序占用时自动换端口、本地接口不再对任意网页敞开（设置里的 API Key 不再明文回传）。
-
-> **v2.0b 更新**：新增「更新」页（侧栏独立入口）——点一下「检查更新」就能装新版：小改动走热补丁（解压到数据目录 `web/` 覆盖前端，不重启、不需要管理员权限，刷新即生效），新版本走下载安装包 + 静默安装 + 自动重开；开程序默认自动检查，有新版弹窗提醒，可选「稍后」或「本版本不再提醒」。
-
-> **v2.0a 更新**：主题体系重做（简约 / 纸质 / 科幻三种页面质感，每种三套配色）；搭配与短语合并为一栏、逐条朗读；词条可就地编辑并回写词书 Excel；内置 2217 条动词短语库（中文释义 + 例句中译 + 语域，导入词书时按动词自动检索）；查词支持中↔英机翻与 Datamuse 联想，词组句子也能入库；风暴页与查词结果可一键跳到对应词书位置。详见 [CHANGELOG.md](CHANGELOG.md)。
-
-</details>
-
-## 许可
-
-MIT License，见 [LICENSE](LICENSE)。
-
-> 说明：`data/` 目录（含词库与 API Key）不随仓库分发，请自行准备词库。
+[v2.4b 发布说明](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b) · [历版发布记录](https://github.com/HoweyYang/KTRT/releases) · [Hugging Face 镜像及开发历程](https://huggingface.co/spaces/Howey/KTRT) · [MIT 许可](LICENSE)
