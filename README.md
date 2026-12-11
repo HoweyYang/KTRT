@@ -16,9 +16,18 @@
 
 ### Install and get started
 
-1. On Windows, open the [v2.4b installer page](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b) and run `KTRTSetup-lite-2.4b.exe`. Open KTRT from the Start menu or the desktop shortcut if you selected that option. KTRT opens in your usual browser. The app interface is primarily in Simplified Chinese.
-2. Start with a wordbook HoweyYeung has published: [GRE](wordbooks/GRE_Wordbook.xlsx), [IELTS](wordbooks/IELTS_Wordbook.xlsx), [English for China’s National Entrance Examination for Postgraduates (Kaoyan)](wordbooks/KAOYAN_Wordbook.xlsx) or [phrasal verbs](wordbooks/Phrasal_Verbs_Wordbook.xlsx). The Windows installer includes the offline dictionary. Download the study lists separately. To make your own wordbook, collect words from your study materials, use the [author’s wordbook guide](docs/Excel生成教程.md) to turn them into a spreadsheet, then add it in **导入 · Import**. You can also import an existing Excel, CSV or plain-text list. Build up a vocabulary trainer around what you need to learn.
-3. Go to **学词 · Learn**, select your book and a list, then use **杀词 · Challenge** to test what you remember. Add your own API key in **设置 · Settings** if you want AI examples or Storm cards.
+#### 1. Install on Windows
+
+1. Download [`KTRTSetup-lite-2.4b.exe`](https://github.com/HoweyYang/KTRT/releases/download/v2.4b/KTRTSetup-lite-2.4b.exe) from GitHub. The same installer is available from the [Hugging Face mirror](https://huggingface.co/spaces/Howey/KTRT/resolve/main/KTRTSetup-lite-2.4b.exe?download=true). The installer includes the offline dictionary. You can install and start KTRT without Python or an AI key.
+2. Open the downloaded `.exe`, choose the installer language and click **Next**. You can keep the default install location, `%LOCALAPPDATA%\Programs\KTRT`. Select **Create a desktop shortcut** if you want one, then click **Install**.
+3. On the last screen, leave **Launch KTRT** checked and click **Finish**. You can also open **KTRT** from the Start menu or your desktop shortcut. Wait for the first-run preparation window to finish setting up the offline dictionary. KTRT then opens in your default browser. The app interface is primarily in Simplified Chinese.
+4. If the browser does not open, try launching KTRT once more from the Start menu. If it still does not open, enter `%APPDATA%\KTRT` in File Explorer and open `launcher.log`. Check the most recent startup for a port change, then visit `http://127.0.0.1:8000` or replace `8000` with the port shown in that startup.
+
+#### 2. Import your first wordbook
+
+1. In the sidebar, open **通用 · General → 导入 · Import**. Under **词书资源** (Wordbook resources), download a list. You can also get it from GitHub: [GRE](wordbooks/GRE_Wordbook.xlsx), [IELTS](wordbooks/IELTS_Wordbook.xlsx), [English for China’s National Entrance Examination for Postgraduates (Kaoyan)](wordbooks/KAOYAN_Wordbook.xlsx) or [phrasal verbs](wordbooks/Phrasal_Verbs_Wordbook.xlsx).
+2. At the top of the Import page, select the downloaded `.xlsx`. Leave the name blank to use the filename, keep **英语** (English) selected and click **导入** (Import). When **导入成功** (Import succeeded) appears, open **学词 · Learn**, select the book and a list, and start studying. Open **杀词 · Challenge** to quiz yourself.
+3. To add your own words, select an existing Excel, CSV or plain-text list, or turn your study materials into a wordbook with the [author’s guide (Chinese)](docs/Excel生成教程.md) and import it the same way. If you want AI example sentences or Storm cards, add your key in **通用 · General → 设置 · Settings**.
 
 ### Study offline and back up your work
 
@@ -28,17 +37,29 @@ Your study data is saved in `%APPDATA%\KTRT` with the Windows installer, or in t
 
 ### Run from source
 
-Clone this repository and open its root folder. Create a virtual environment with Python 3.10 or newer, then install the dependencies and launch KTRT.
+For v2.4b, macOS users can run KTRT from source. Use Git and Python 3.10 or newer. Run the commands below in PowerShell on Windows or Terminal on macOS. If you downloaded and extracted the source archive instead, skip the first two lines and open a terminal in the folder that contains `launcher.py`.
+
+**Windows**
 
 ```powershell
+git clone https://github.com/HoweyYang/KTRT.git
+cd KTRT
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe launcher.py
 ```
 
-For macOS, the source commands are `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt` and `.venv/bin/python launcher.py`. The v2.4b release includes a Windows installer. For offline lookup from source, place the [ECDICT](https://github.com/skywind3000/ECDICT) CSV at `data/ecdict.csv` before launching.
+**macOS**
 
-The launcher starts the FastAPI app on `127.0.0.1` and opens it in your browser. It tries port `8000` first and uses another port if it is busy. The backend lives in `backend/`, the browser interface in `frontend/static/` and the local database uses SQLite.
+```bash
+git clone https://github.com/HoweyYang/KTRT.git
+cd KTRT
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python launcher.py
+```
+
+KTRT opens in your browser when the local app is ready. To use offline dictionary lookup with the source version, download the [ECDICT](https://github.com/skywind3000/ECDICT) CSV and place it at `data/ecdict.csv` before launching. The launcher uses the local address `127.0.0.1`, with `8000` as its first choice and another port if it is busy. The Python backend is in `backend/`, the browser interface is in `frontend/static/`, and study data is stored in SQLite.
 
 ### Versions and licence
 
@@ -58,9 +79,18 @@ The launcher starts the FastAPI app on `127.0.0.1` and opens it in your browser.
 
 ### Installer et commencer
 
-1. Sous Windows, ouvrez la [page de téléchargement de la v2.4b](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b) et lancez `KTRTSetup-lite-2.4b.exe`. Ouvrez KTRT depuis le menu Démarrer ou le raccourci du bureau si vous avez choisi cette option. L’application s’ouvre dans votre navigateur habituel. Son interface est principalement en chinois simplifié.
-2. Commencez avec un recueil publié par HoweyYeung : [GRE](wordbooks/GRE_Wordbook.xlsx), [IELTS](wordbooks/IELTS_Wordbook.xlsx), [anglais du concours national chinois d’admission en master (Kaoyan)](wordbooks/KAOYAN_Wordbook.xlsx) ou [verbes à particule](wordbooks/Phrasal_Verbs_Wordbook.xlsx). L’installateur Windows inclut le dictionnaire hors ligne. Les recueils se téléchargent séparément. Pour créer le vôtre, relevez les mots dans vos supports de révision, mettez-les dans un tableur à l’aide du [guide de l’auteur](docs/Excel生成教程.md) et ajoutez le fichier dans **导入 · Import**. Vous pouvez aussi importer une liste existante au format Excel, CSV ou texte. Vous pouvez ainsi adapter KTRT à votre façon de réviser.
-3. Dans **学词 · Learn**, choisissez un recueil et une série, puis testez votre mémoire dans **杀词 · Challenge**. Ajoutez votre clé API dans **设置 · Settings** si vous souhaitez générer des exemples ou des fiches Storm.
+#### 1. Installer sous Windows
+
+1. Téléchargez [`KTRTSetup-lite-2.4b.exe`](https://github.com/HoweyYang/KTRT/releases/download/v2.4b/KTRTSetup-lite-2.4b.exe) sur GitHub ou utilisez le [miroir Hugging Face](https://huggingface.co/spaces/Howey/KTRT/resolve/main/KTRTSetup-lite-2.4b.exe?download=true). L’installateur inclut le dictionnaire hors ligne. Vous pouvez installer et démarrer KTRT sans Python ni clé d’IA.
+2. Ouvrez le fichier `.exe`, choisissez la langue de l’installateur et cliquez sur **Suivant**. Vous pouvez conserver le dossier proposé, `%LOCALAPPDATA%\Programs\KTRT`. Cochez l’option de raccourci sur le bureau si vous le souhaitez, puis cliquez sur **Installer**.
+3. Sur le dernier écran, laissez cochée l’option de lancement de KTRT et cliquez sur **Terminer**. Ensuite, vous pourrez ouvrir **KTRT** depuis le menu Démarrer ou le raccourci. Au premier lancement, attendez que le dictionnaire hors ligne soit prêt. KTRT s’ouvre alors dans votre navigateur par défaut. Son interface est principalement en chinois simplifié.
+4. Si le navigateur ne s’ouvre pas, relancez KTRT depuis le menu Démarrer. Si nécessaire, saisissez `%APPDATA%\KTRT` dans l’Explorateur de fichiers et ouvrez `launcher.log`. Consultez les dernières lignes du démarrage pour savoir si le port a changé, puis ouvrez `http://127.0.0.1:8000` ou remplacez `8000` par le port indiqué.
+
+#### 2. Importer un premier recueil
+
+1. Dans la barre latérale, ouvrez **通用 · General → 导入 · Import**. Téléchargez un recueil sous **词书资源** (Ressources de vocabulaire), ou récupérez-le sur GitHub : [GRE](wordbooks/GRE_Wordbook.xlsx), [IELTS](wordbooks/IELTS_Wordbook.xlsx), [anglais du concours national chinois d’admission en master (Kaoyan)](wordbooks/KAOYAN_Wordbook.xlsx) ou [verbes à particule](wordbooks/Phrasal_Verbs_Wordbook.xlsx).
+2. En haut de la page d’import, sélectionnez le fichier `.xlsx` téléchargé. Laissez le nom vide pour reprendre celui du fichier, gardez **英语** (anglais) et cliquez sur **导入** (Importer). Une fois le message **导入成功** (Import réussi) affiché, choisissez le recueil et une série dans **学词 · Learn**. Lancez un quiz dans **杀词 · Challenge**.
+3. Pour ajouter vos propres mots, importez une liste Excel, CSV ou texte. Vous pouvez aussi préparer un recueil à partir de vos supports en suivant le [guide de l’auteur (en chinois)](docs/Excel生成教程.md). Pour les exemples générés par IA et les fiches Storm, ajoutez votre clé dans **通用 · General → 设置 · Settings**.
 
 ### Réviser hors ligne et sauvegarder ses données
 
@@ -70,17 +100,29 @@ Vos données se trouvent dans `%APPDATA%\KTRT` avec l’installateur Windows, ou
 
 ### Lancer depuis le code source
 
-Clonez ce dépôt et ouvrez le dossier du projet. Créez un environnement virtuel avec Python 3.10 ou une version ultérieure, installez les dépendances, puis lancez KTRT.
+Sous macOS, la v2.4b se lance depuis le code source. Utilisez Git et Python 3.10 ou une version ultérieure. Exécutez les commandes ci-dessous dans PowerShell sous Windows ou dans Terminal sous macOS. Si vous avez téléchargé et extrait l’archive du code source, passez les deux premières lignes et ouvrez un terminal dans le dossier qui contient `launcher.py`.
+
+**Windows**
 
 ```powershell
+git clone https://github.com/HoweyYang/KTRT.git
+cd KTRT
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe launcher.py
 ```
 
-Sous macOS, utilisez `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt` et `.venv/bin/python launcher.py`. L’installateur de la v2.4b est destiné à Windows. Pour utiliser le dictionnaire hors ligne depuis le code source, placez le CSV d’[ECDICT](https://github.com/skywind3000/ECDICT) dans `data/ecdict.csv` avant le lancement.
+**macOS**
 
-Le lanceur démarre FastAPI sur `127.0.0.1` et ouvre l’application dans le navigateur. Il essaie d’abord le port `8000` et en choisit un autre si celui-ci est occupé. Le serveur se trouve dans `backend/`, l’interface dans `frontend/static/` et les données locales sont stockées dans SQLite.
+```bash
+git clone https://github.com/HoweyYang/KTRT.git
+cd KTRT
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python launcher.py
+```
+
+KTRT s’ouvre dans votre navigateur quand l’application locale est prête. Pour utiliser le dictionnaire hors ligne depuis le code source, téléchargez le CSV d’[ECDICT](https://github.com/skywind3000/ECDICT) et placez-le dans `data/ecdict.csv` avant le lancement. KTRT utilise l’adresse locale `127.0.0.1`. Il essaie d’abord le port `8000`, puis en choisit un autre si nécessaire. Le serveur Python se trouve dans `backend/`, l’interface dans `frontend/static/` et les données sont stockées dans SQLite.
 
 ### Versions et licence
 
@@ -100,9 +142,18 @@ Le lanceur démarre FastAPI sur `127.0.0.1` et ouvre l’application dans le nav
 
 ### 安装与上手
 
-1. 在 Windows 上打开 [v2.4b 下载页](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b)，运行 `KTRTSetup-lite-2.4b.exe`。装好后从开始菜单打开 KTRT，也可以用安装时勾选创建的桌面快捷方式。程序会打开系统默认浏览器，界面以简体中文为主。
-2. 作者目前提供了 [GRE](wordbooks/GRE_Wordbook.xlsx)、[雅思](wordbooks/IELTS_Wordbook.xlsx)、[考研英语](wordbooks/KAOYAN_Wordbook.xlsx)和[动词短语](wordbooks/Phrasal_Verbs_Wordbook.xlsx)词书。Windows 安装包内置离线词典，备考词书单独下载。想做自己的词书，可以从手头的教材、讲义或词表中提取单词，按[作者的整理方法](docs/Excel生成教程.md)做成表格，再到「导入」页添加。手边已有 Excel、CSV 或纯文本词表，也可以直接导入。用自己的资料，把 KTRT 变成适合自己备考的学词工具。
-3. 在「学词」选词书和分组，背完到「杀词」测一轮。需要AI造句或风暴词卡时，到「设置」填写自己的 API Key。
+#### 1. Windows 安装
+
+1. 下载 GitHub 上的 [`KTRTSetup-lite-2.4b.exe`](https://github.com/HoweyYang/KTRT/releases/download/v2.4b/KTRTSetup-lite-2.4b.exe)，也可从 [Hugging Face 镜像](https://huggingface.co/spaces/Howey/KTRT/resolve/main/KTRTSetup-lite-2.4b.exe?download=true)下载同一个文件。安装包内置离线词典，安装和启动都无需 Python 或 AI Key。
+2. 双击下载的 `.exe`，选择安装向导语言，点「下一步」。安装位置可保留默认的 `%LOCALAPPDATA%\Programs\KTRT`。如果希望从桌面打开，勾选「创建桌面快捷方式」，再点「安装」。
+3. 到最后一页，保留「立即启动 KTRT」勾选并点「完成」。之后可以从开始菜单搜索 **KTRT**，也可以双击桌面快捷方式。第一次启动时等准备窗口完成离线词典初始化，KTRT 会用默认浏览器打开学习页面。
+4. 如果浏览器没弹出，先从开始菜单再打开一次 KTRT。仍打不开时，把 `%APPDATA%\KTRT` 粘贴到文件资源管理器的地址栏，打开 `launcher.log`，查看最近一次启动是否提示换了端口。浏览器中打开 `http://127.0.0.1:8000`，如果日志提示换了端口，就把 `8000` 换成日志里的端口。
+
+#### 2. 导入第一本词书
+
+1. 在侧栏展开「通用」，打开「导入」。找到下方「词书资源」，点对应的下载按钮，或者从 GitHub 下载 [GRE](wordbooks/GRE_Wordbook.xlsx)、[雅思](wordbooks/IELTS_Wordbook.xlsx)、[考研英语](wordbooks/KAOYAN_Wordbook.xlsx)或[动词短语](wordbooks/Phrasal_Verbs_Wordbook.xlsx)词书。
+2. 回到「导入」页上方，选择刚下载的 `.xlsx` 文件。词书名可留空，程序会用文件名；语言选「英语」，再点「导入」。看到「导入成功」后，打开「学词」，选刚导入的词书和一组单词，就能开始背。想测试掌握情况时，打开「杀词」做四选一。
+3. 自己的 Excel、CSV 或纯文本词表也可以直接选文件导入。想从教材、讲义整理新词书，可以用[作者的词书整理方法](docs/Excel生成教程.md)。需要 AI 造句或风暴词卡时，再到「通用 → 设置」填写自己的 API Key。
 
 ### 离线使用、备份与更新
 
@@ -112,17 +163,29 @@ Le lanceur démarre FastAPI sur `127.0.0.1` et ouvre l’application dans le nav
 
 ### 源码运行
 
-克隆本仓库并进入项目目录。用 Python 3.10 或更新版本创建虚拟环境、安装依赖并启动。
+v2.4b 在 macOS 上使用源码运行。先准备 Git 和 Python 3.10 或更新版本。Windows 使用 PowerShell，macOS 使用「终端」。如果是下载并解压了源码压缩包，直接在含 `launcher.py` 的文件夹打开终端，从下面第三行命令开始。
+
+**Windows**
 
 ```powershell
+git clone https://github.com/HoweyYang/KTRT.git
+cd KTRT
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe launcher.py
 ```
 
-macOS 源码命令为 `python3 -m venv .venv`、`.venv/bin/python -m pip install -r requirements.txt`、`.venv/bin/python launcher.py`。v2.4b 的安装包适用于 Windows。源码版需要离线查词时，在启动前把 [ECDICT](https://github.com/skywind3000/ECDICT) 的 CSV 放到 `data/ecdict.csv`。
+**macOS**
 
-启动器会在本机地址 `127.0.0.1` 启动 FastAPI，再打开浏览器。默认尝试 `8000` 端口，占用时会另选端口。后端在 `backend/`，浏览器界面在 `frontend/static/`，本地数据使用 SQLite 存储。
+```bash
+git clone https://github.com/HoweyYang/KTRT.git
+cd KTRT
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python launcher.py
+```
+
+本地服务启动后，浏览器会自动打开 KTRT。源码版也可以离线查词，先下载 [ECDICT](https://github.com/skywind3000/ECDICT) 的 CSV，放到 `data/ecdict.csv` 再启动。程序运行在本机地址 `127.0.0.1`，默认尝试 `8000` 端口，占用时会另选端口。Python 后端在 `backend/`，浏览器界面在 `frontend/static/`，学习数据用 SQLite 存储。
 
 ### 版本与许可
 
