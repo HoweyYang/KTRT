@@ -1,139 +1,89 @@
 # KTRT · To Be Continued
 
-> 开发者：HoweyYeung ｜ 最近更新：2026-09-14 ｜ 版本基线：v1.6b（main `51cb3b5`）
-> 本文记录「已完成底座 + 后续演进路线 + 待定决策」，随每次版本/补丁回填；技术细节与量化指标见本机《KTRT技术指标书》。
+[English](#english) · [简体中文](#简体中文)
 
-## 一、已完成（截至 v1.6b）
+## English
 
-### 形态与发布
+**Updated 11 December 2026 · Current release [v2.4b](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b)**
 
-- 本地网页应用：FastAPI + SQLite + 原生 HTML/CSS/JS，仅监听 `127.0.0.1:8000`，无 Electron、不打包浏览器内核。
-- Windows 安装包（PyInstaller + Inno Setup，lite 纯净版、不含词库）；桌面快捷方式、启动动画、无终端启动、单实例保护。
-- 发布双通道：小补丁直推 main，正式版本才打 tag + Release；Release 只放 lite 安装包，词库在仓库 `wordbooks/` 独立下载。
-- 安装向导支持简体中文 / 繁体中文 / 英语三种语言（注意：仅安装向导，程序界面目前为简体中文）。
+KTRT helps you learn the English vocabulary you need for exams. The next step is to make that process more useful on your own devices. Use your computer to generate examples and explain difficult words, share useful study materials with other learners, and pick up where you left off on another device without signing in.
 
-### 词库与数据
+### What already works
 
-- 三本词库：GRE必背 6519 词、雅思词汇真经 3608 词、考研英语词汇词根+联想记忆法 5905 词；均按 11 列【】GRE 规范整理。
-- 雅思 / 考研「搭配、短语」按 GRE 格式补全中文翻译，雅思源文件水印广告已清理；GRE 同根词修复与清洗已完成。
-- 可复用词库管线：`tools/enrich_workbook.py`（水印清理 + 搭配/短语翻译 + 断点续跑 + 数据库回写）。
-- 导入支持 Excel（【】格式）/ CSV / 纯文本；支持多语言词书（语言决定朗读语音）。
+| Release | What changed |
+| --- | --- |
+| **v1.6–v1.6b** | Storm cards, improved dictionary lookup, study bookmarks, wordbook downloads and in-place editing that writes changes back to Excel. |
+| **v2.0a–v2.0d** | The first stable release, Windows updates from inside the app, and safer handling of updates and repeat imports. |
+| **v2.1–v2.1b** | Filter a wordbook by part of speech with Mask, then jump from a filtered entry back to the original. |
+| **v2.2–v2.3** | The Windows installer bundles ECDICT and expanded references for parts of speech. Import checks flag questionable entries, which you can now correct from the review list. Challenge gained pronunciation and keyboard controls. |
+| **v2.4** | Your computer creates and scores four-choice quizzes. Missed words go into a review list. Options let you retry missed words at the end of a round or see consistently correct words later in the round. |
+| **v2.4b** | Storm cards include common derivatives. For a phrase like *have a blast*, the card explains *blast* and shows its word family. The key word also appears in the Excel export. |
 
-### 学习体验
+The desktop app already stores learning records locally. Its AI settings accept a custom endpoint. A built-in local model setup, cross-device sync and community sharing are planned. [All release notes](https://github.com/HoweyYang/KTRT/releases)
 
-- 一页一词：单词、音标、词性释义、搭配、短语、同义词、反义词、同根词。
-- 状态与进度：不熟悉 / 收藏 / 已背三个独立标记（已背与不熟悉互斥），List 进度条，管理页筛选、导出、清空。
-- 位置记忆：每本书分别记住 List + 序号，切换词书自动回到原处。
-- 书签：单词卡内书签图标一键留取，顶部下拉直达任意书签位置。
-- AI 造句：提示词相关/无关两套规则，同根词与变形高亮，每词最多 3 句。
-- 笔记本：单词卡右侧，单层所见即所得 Markdown（`#`/`##` 标题、Ctrl+B/I、右键高亮），显式保存，管理页可筛选/清空/导出。
-- 朗读：edge-tts（英/法、美英音 × 男女声）与浏览器语音兜底；语速、音调、音量可调；不读音标与中文。
-- 主题两轴：页面质感（普通 / 纸质）× 主题色（浅色 / 深色 / 深蓝）共 6 套；侧栏可收缩；极简图标 UI + 全页悬停功能引导。
+### 1. Run KTRT and its AI on your own computer
 
-### 杀词（闯关复习）
+- Start with two tasks people already use for exam prep. Generate example sentences and explain difficult words or phrases in Storm. Guide users through downloading a model once, connecting it and checking that it works.
+- The goal is to run these features on the user’s own CPU or GPU after the model is downloaded, with no account, paid API key or per-request fee. If the model cannot run on the device, keep learning, dictionary lookup and quizzes available.
+- Test with real entries from the GRE, IELTS and China’s National Entrance Examination for Postgraduates (Kaoyan). Compare how long an answer takes, how much memory it uses, and how often the output meets the expected format and meaning. Publish the model and hardware used so learners can judge what will run on their computers.
 
-- 记词闯关：以 List 为单元，四选一匹配词性释义，选项与题序乱序，记录历史最高分。
-- 错题闯关：错题按词书 × List 组织，可多选 List 合并题池，答对后自行决定移出或保留。
-- 答错自动标记「不熟悉」并入错题本；已背的词不再出现在杀词题池。
-- 本版起改为**本地后端组题与判分**（FastAPI 跑在 `127.0.0.1:8000`，全程不出本机）：开一局时本地后端建会话（`challenge_sessions` / `challenge_items`），
-  初始响应只给 `qid + word + options[{id,text}]`，**不含正确答案**；单题提交走
-  `/api/challenge/answer`（幂等），错题入库与「不熟悉」标记在同一事务内完成；结算分数由本地后端统计，
-  客户端上传的数字一律忽略。干扰项按「同 List 同词性 → 同书同词性 → 同书」分层抽取，
-  归一化去重、过滤近义/泄漏/空值与超长释义，并记住最近几局的组合避免高度重复。
+### 2. Improve the way KTRT chooses what to study next
 
-### 查词与检索
+- **Review order.** Try using past mistakes, time since last review and repeated correct answers to decide which words to bring back first. Compare the results with the current Challenge order by looking at retention and the time spent reviewing.
+- **Better questions.** Build on the existing part-of-speech matching. Filter misleading options and test whether a learner can tell similar words apart, especially if their Chinese definitions overlap.
+- **Reliable wordbooks and explanations.** Use exam lists, local dictionaries and material that can be shared to check spelling, meanings and coverage. Keep track of where information came from. Connect derivatives, common phrases and easily confused words so learners can move between related entries. Start with local lookup and test whether richer search improves results on real examples.
 
-- 离线 ECDICT（约 77 万词条）速查；词形代码已翻译为中文（原形/复数/过去式等）。
-- 原形归一：`phenomena → phenomenon`、`went → go` 等，查词/收藏/添加统一按原形执行。
-- 本地拼写纠错：「您是不是想搜」候选（无需联网、不耗 AI）。
-- 在线词源（免费开源）：Wiktionary 释义 + Datamuse 相关/同音/形似词，8 秒超时、失败降级。
-- 支持单词、短语、短句、习语、俚语：无词数上限（≤200 字符），自动拆词取义，AI 翻译/整理成统一词条格式；缺同根/变形则留空，不编造。
-- AI 翻译 / 整理结果可一键加入「自定义单词收藏册」，完整文本同时存入笔记。
+### 3. One-click sync between your own devices
 
-### 单词风暴（词卡）
+- Start with a computer and phone on the same Wi-Fi or hotspot. Tap **Sync**. One device displays a short-lived PIN and the other enters it. Confirm the pairing and send selected study data directly over an encrypted connection. Reuse the pairing for one-click sync and allow users to remove a paired device.
+- Start with progress, favourites, mistakes, bookmarks and notes. Extend to wordbooks and Storm cards once the basic flow is reliable. A transfer relay, a cloud account, a phone number and an email address are unnecessary for this flow. Keep AI keys and provider settings on their original devices.
+- Before importing changes, make a local recovery copy. Retrying a transfer should produce the same result as applying it once. Keep both versions of a note if both devices edited it. Verify that interrupted transfers can resume or be retried without losing study records. Both devices need to be on and able to reach each other over the local network.
 
-- 生成管线：本地词库（ECDICT + 词书 + 动词短语素材 + 形近候选）→ 免费开源在线词源 → AI 按固定 schema 生成。
-- 词卡内容：百科词源、使用场景、释义、词形变化、搭配、介词搭配、短语、俚语/习语、衍生词、同义/近义（含语义区别）、反义词、形似易混淆词。
-- 逐词判断易混词数量；专有名词大小写自纠正（rome→Rome）；结果规整与词形代码过滤。
-- 独立存储（`storm_entries`），与词书互不覆盖；侧栏「风暴词卡」页 + 学词页闪电入口；覆盖式弹层查看、按词搜索、单/批量导出 Excel / Markdown。
+### 4. Build a study community around shared materials
 
-### 工程与治理
+- Start with materials that people can use right away. Share exam word lists, notes written for others, groups of easily confused words and verified corrections. Let learners preview and import a package into their own copy of KTRT.
+- The person sharing chooses the contents. Everyday notes, mistakes and progress stay on the learner’s devices. Give each shared package a source, version and licence so people can check where it came from and whether they can reuse it.
+- Use shareable files as the first format. The community can improve the same word list together while each learner keeps their own copy and studies at their own pace.
 
-- 更新检查：补丁（main commit）+ 版本（Release）双通道；并发请求、系统代理识别（Clash 等）、超时兜底。
-- 词条格式规定（单词/短语/短句/习语/俚语统一 11 列结构、缺项留空）已写入手册第 6.7 节。
-- 数据本地化：进度/收藏/造句/笔记/书签/风暴词卡全部在 `%APPDATA%\KTRT`（源码版为 `data/`），升级不覆盖。
+## 简体中文
 
-### v1.6b 增量
+**更新于2026年12月11日 · 当前正式版 [v2.4b](https://github.com/HoweyYang/KTRT/releases/tag/v2.4b)**
 
-- 词条编辑：学词页卡片音标旁「编辑」，卡片内改 8 个字段，保存后同步 SQLite 并回写词书 Excel 对应行；原文件失效自动导出并使用本地托管副本（`%APPDATA%\KTRT\wordbooks\<书名>.xlsx`）；导入时留一份词书文件并记为来源。
-- 词书资源：「导入」页可一键下载官方三本词书，另附仓库 `wordbooks/` 入口；「复制自制词书提示词」把任意单词书交给本地 AI 按 11 列【】格式整理后导入（提示词在 `frontend/static/docs/词书整理提示词.md`）。
-- 修复：检查更新时版本号比较会丢失 a/b 后缀，导致 1.6 用户看不到 1.6b；现改为数字段逐位比对后再比后缀字母。
+KTRT 的核心是帮人**为考试学英语单词**。后续围绕备考里每天用得到的事做：用自己电脑生成例句和解释难词，和其他学习者一起完善词书，在电脑和手机之间接着上次的位置背，全程可以免登录。
 
-## 二、方向一：资源与校验语料库（部分完成）
+### 已经实现
 
-已完成：ECDICT 离线底座、三本词库、动词短语素材接入风暴、拼写纠错、原形归一、词库翻译/水印质检管线。
+| 版本 | 已上线的功能 |
+| --- | --- |
+| **v1.6–v1.6b** | 风暴词卡、查词改进、学习书签、词书下载，以及在词卡上编辑并回写 Excel。 |
+| **v2.0a–v2.0d** | 首个正式版、Windows 应用内更新，以及更新和重复导入时更稳妥地保留学习记录。 |
+| **v2.1–v2.1b** | 用「蒙版」按词性筛出定向词书，点词条可以跳回原书。 |
+| **v2.2–v2.3** | Windows 安装包内置 ECDICT 离线词典和词性增强资料。导入后能发现可疑词条，并在待确认清单里直接改。杀词增加朗读和键盘操作。 |
+| **v2.4** | 四选一在本机出题、判分。答错进入错题本，可选本轮末尾重做错词，或把连续答对的词往后排。 |
+| **v2.4b** | 风暴词卡补充常见派生词。查 *have a blast* 时可以看 *blast* 的义项和词族，导出的 Excel 也会写明核心词。 |
 
-待办：
+桌面版已经在本机保存学习记录，AI 设置也可以填自定义服务地址。内置的本地模型配置流程、多端同步和社群共享仍在规划中。[历版发布记录](https://github.com/HoweyYang/KTRT/releases)
 
-- 多源交叉校验：大纲词表、COCA/BNC 词频、多部词典 IPA/释义比对，生成《校验报告》（覆盖率、冲突、缺失字段）。
-- 学习中的「纠错反馈」入口与待审队列，审定结果回流语料库。
-- 更丰富语料（真题/教材/新闻）作为例句与搭配来源。
+### 一、本地部署和本地模型
 
-## 三、方向二：知识关联（风暴为第一步）
+- 先把备考常用的两件事跑通：给单词造例句，用风暴词卡解释难词和短语。把下载模型、接入、检查能否使用串成清楚的步骤。
+- 目标是模型下载好后直接用自己的 CPU 或显卡运行。这条路径免账号、免付费 API Key、免按次调用费。机器跑不动模型时，背词、离线查词和闯关照常使用。
+- 用真正的 GRE、雅思、考研词条做测试，比较首次出结果的时间、内存占用、输出格式和释义是否合格。公开测试用的模型和硬件，让用户能判断自己的电脑是否跑得动。
 
-已完成：单词风暴词卡（词 Wiki 雏形）；个人造句、笔记按词聚合（个人 Wiki 雏形）。
+### 二、让出题和复习更适合备考
 
-待办：
+- **复习顺序。** 试着用错题次数、距离上次复习的时间、连续答对情况决定先复习谁。和现有杀词顺序对照，看隔一段时间还能记住多少词，以及用掉多少复习时间。
+- **选项质量。** 在现有同词性选项规则上继续改，减少容易误判的选项。重点测试释义接近、容易混淆的词，看看题目能不能测出使用上的区别。
+- **词书和释义。** 用考试词表、本地词典和有授权的材料核对拼写、释义和覆盖范围，保留来源。把派生词、常见短语和易混词连起来，方便从一个词跳到另一个词。先做好本地查找，再拿真实词条测更丰富的检索有没有用。
 
-- 词间知识图谱：同义/反义/同根/搭配关系可视化与一键跳词。
-- RAG 检索增强：「这个词出现在哪些真题/文章里」可查询。
-- 批量生成的抽检与来源标注强化（控制幻觉与成本）。
-- 参考：本机 `tools/拓展算法分支/`（智能拓展词典算法研究，未入库、未并入本版指标；另开独立对话探究）。
+### 三、多端共连和一键同步
 
-## 四、方向三：多端形态
+- 首版先做电脑和手机连同一个 Wi-Fi 或热点。点「同步」，一端显示短时有效的 PIN，另一端输入，两边确认后加密直连。配对完成后可一键同步，也能在本机解除配对。
+- 先同步进度、收藏、错题、书签和笔记，跑稳后再扩展到词书与风暴词卡。学习数据直接从一台设备发给另一台，无需中转服务器、云端账号、手机号或邮箱。AI Key 和服务商设置留在各自的设备。
+- 合并前先在本机留恢复副本，同一批数据重传也只生效一次。两端都改过同一条笔记就保留两个版本，交给用户选。实测断连后能续传或安全重试，确保不会弄丢学习记录。同步时两台设备需要开着，并能通过本地网络互相连通。
 
-已完成：exe 桌面程序（PyInstaller + Inno Setup，lite 安装包）。
+### 四、围绕学习资料做社群
 
-待办：
-
-- 网站部署：账号系统、多设备同步、词单/造句分享。
-- 微信小程序：云开发、打卡与分享卡片，共用词书与学习记录协议。
-- 移动端（Tauri / Flutter 等）。
-- 跨端协议：词书 JSON 标准 + 学习记录（进度/收藏/造句/笔记）同步规范。
-
-## 五、近期待办（按优先级）
-
-1. 一键更新：下载最新 Release → 关闭旧程序 → 安装覆盖 → 保留 `%APPDATA%\KTRT` 数据 → 自动重启（当前仅「检查 + 跳转下载」）。
-2. 应用内多语言：简体 / 繁体 / 英文界面语言包（当前仅安装向导三语）。
-3. 外来词册（A+B）：从已导入词书的同义词/反义词/同根词提取外来词，附「来源」列（出处 + 主单词归属），与外部收藏册区分。
-4. 词频/大纲交叉校验报告。
-5. 知识图谱与 RAG 检索。
-6. 微信小程序 / 网站。
-
-## 六、待定决策
-
-- 一键更新的实现方式与安全策略（校验签名/失败回滚）。
-- 多端同步：自建服务 vs 微信云开发。
-- 小程序类目与备案要求。
-- 应用内语言包覆盖范围与优先级。
-- 拓展算法分支是否正式立项，以及与风暴词卡的边界。
-- LLM 批量生成的预算与抽检比例。
-
-## 版本线
-
-| 版本 | 时间 | 主要内容 |
-|---|---|---|
-| v1.0 | 2026-08-17 | 首个正式发布（完整版 + lite；GRE/雅思词库附件） |
-| v1.1 | 2026-08-18 | 词库增强、导出词汇、无终端启动、splash |
-| v1.1b | 2026-08-18 | 启动崩溃修复 |
-| v1.2 | 2026-08-19 | 深蓝默认主题、语音设置、使用须知、GRE 同根词修复 |
-| v1.3 | 2026-08-20 | 自定义查词典、单词笔记本、体验优化 |
-| v1.4a | 2026-08-23 | 杀词闯关、Codex 风格 UI、新 logo |
-| v1.5 | 2026-09-05 | 主题两轴（普通/纸质）、所见即所得笔记本、雅思/考研词库补全 |
-| v1.6 | 2026-09-07 | 单词风暴、智能查词（原形/纠错/在线词源）、学习书签、极简 UI |
-| v1.6b | 2026-09-14 | 词条编辑（卡片内改词条并回写词书 Excel）、词书资源下载与自制词书提示词 |
-| 补丁 | 持续 | 小修直接 push main，不打 Release |
-
-## 一句话愿景
-
-从「背单词工具」进化为「本地优先、可校验、带知识网络、多端可用的个人语言学习系统」。
+- 从能直接帮人备考的分享做起：考试词单、写给别人看的词条笔记、易混词专题和已核实的勘误。收到分享的人可以先预览，再导入自己的 KTRT。
+- 分享者自己选要公开的内容。日常笔记、错题和进度继续留在个人设备。共享资料带来源、版本和许可，方便核对出处和使用范围。
+- 第一阶段先做可以互传的资料包。大家可以协作改进一份词书，再各自导入和复习。
